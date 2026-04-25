@@ -2,7 +2,7 @@ package ffWork.domain.resource;
 
 import ffWork.money.Money;
 
-abstract class Resource {
+public abstract class Resource {
     private final String name;
     private final Money customHourlyRate;
 
