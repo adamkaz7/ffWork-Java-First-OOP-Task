@@ -1,5 +1,5 @@
 > **Model czasu (domyślny):** Implementujemy własną klasę `FFDateTime` (pola `int`: `year`, `month`, `day`, `hour`, `minute`).
-> **Opcjonalnie:** zamiast `FFDateTime` można użyć `java.time.LocalDateTime`. Wtedy proszę w krótkim komentarzu opisać różnice (walidacja, arytmetyka, czytelność).
+> **Opcjonalnie:** zamiast `FFDateTime` można użyć `java.ffWork.time.LocalDateTime`. Wtedy proszę w krótkim komentarzu opisać różnice (walidacja, arytmetyka, czytelność).
 
 ---
 
@@ -377,9 +377,9 @@ Prosty wzorzec repozytorium (w pamięci). Można użyć Tablic [], `List`, `Map`
     - Rezerwacje: `BK-<yyyyMMdd>-<counter>` na podstawie `booking.start`,
     - Faktury: `INV-<yyyyMMdd>-<counter>` na podstawie `issueDate`.
 8. **Pakiety (sugerowane):**
-    - `time` (FFDateTime),
-    - `money`,
-    - `domain` (user/resource/booking),
+    - `ffWork.time` (FFDateTime),
+    - `ffWork.money`,
+    - `ffWork.domain` (user/resource/booking),
     - `pricing`,
     - `payment`,
     - `billing`,
@@ -392,9 +392,9 @@ Prosty wzorzec repozytorium (w pamięci). Można użyć Tablic [], `List`, `Map`
 
 ## 6) Plan pracy (subtaski)
 
-1. `time/` — `FFDateTime` (+ proste testy jednostkowe parsera i arytmetyki).
-2. `money/` — `Money`.
-3. `domain/` — `User` + podklasy; `Resource` + podklasy; `BookingStatus`, `Booking`.
+1. `ffWork.time/` — `FFDateTime` (+ proste testy jednostkowe parsera i arytmetyki).
+2. `ffWork.money/` — `Money`.
+3. `ffWork.domain/` — `User` + podklasy; `Resource` + podklasy; `BookingStatus`, `Booking`.
 4. `repo/` — repozytoria in-memory.
 5. `pricing/` — `PricingPolicy`, `StandardPricing`, `HappyHoursPricing`.
 6. `service/` — `BookingService`, `PaymentService`, `BillingService`.

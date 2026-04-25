@@ -1,4 +1,4 @@
-package time;
+package ffWork.time;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 
 /*
 Uses LocaDateTime instead of custom fields.
-It handles validation and time calculations automatically
+It handles validation and ffWork.time calculations automatically
 Difference: uses real calendar instead of simplified 30-day months
  */
 

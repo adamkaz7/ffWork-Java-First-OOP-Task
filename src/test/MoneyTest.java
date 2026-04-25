@@ -1,6 +1,6 @@
 package test;
 
-import money.Money;
+import ffWork.money.Money;
 
 import java.math.BigDecimal;
 

@@ -1,4 +1,4 @@
-package money;
+package ffWork.money;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -26,7 +26,7 @@ public class Money implements Comparable<Money>{
     public Money subtrack(Money other) {
         BigDecimal resultSubtrack = this.amount.subtract(other.amount);
         if (resultSubtrack.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("You need more money");
+            throw new IllegalArgumentException("You need more ffWork.money");
         }
 
         return new Money(resultSubtrack);
