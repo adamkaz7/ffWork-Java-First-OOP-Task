@@ -26,7 +26,7 @@ public class Money implements Comparable<Money>{
     public Money subtrack(Money other) {
         BigDecimal resultSubtrack = this.amount.subtract(other.amount);
         if (resultSubtrack.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("You need more ffWork.money");
+            throw new IllegalArgumentException("You need more money");
         }
 
         return new Money(resultSubtrack);
