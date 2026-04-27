@@ -55,4 +55,8 @@ public class FFDateTime implements Comparable<FFDateTime>{
     public String toString() {
         return dateTime.format(FORMATTER);
     }
+
+    public int getHour() {
+        return dateTime.getHour();
+    }
 }

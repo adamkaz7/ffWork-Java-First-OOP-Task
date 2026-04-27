@@ -8,7 +8,7 @@ import ffWork.time.FFDateTime;
 public class Booking {
     private final String id;
     private final User user;
-    private final Resource resource;
+    public final Resource resource;
     private final FFDateTime start;
     private final FFDateTime end;
     private BookingStatus status;
@@ -60,5 +60,21 @@ public class Booking {
 
     public BookingStatus getStatus() {
         return status;
+    }
+
+    public FFDateTime getStart() {
+        return start;
+    }
+
+    public FFDateTime getEnd() {
+        return end;
+    }
+
+    public Resource getResource() {
+        return resource;
+    }
+
+    public Money getCalculatedPrice() {
+        return calculatedPrice;
     }
 }

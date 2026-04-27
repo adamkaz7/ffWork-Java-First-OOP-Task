@@ -36,6 +36,10 @@ public class Money implements Comparable<Money>{
         return new Money(this.amount.multiply(multiplier));
     }
 
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
     @Override
     public int compareTo(Money other) {
         return this.amount.compareTo(other.amount);
