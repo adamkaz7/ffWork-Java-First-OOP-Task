@@ -70,6 +70,14 @@ public class Booking {
         return end;
     }
 
+    public String getId() {
+        return id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
     public Resource getResource() {
         return resource;
     }
