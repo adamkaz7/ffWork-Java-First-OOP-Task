@@ -5,8 +5,8 @@ import ffWork.money.Money;
 public class CardPayment extends Payment {
     private final String lastFourCardNumbers;
 
-    public CardPayment(Money amount, String paymentId, PaymentStatus status, String lastFourCardNumbers) {
-        super(amount, paymentId, status);
+    public CardPayment(Money amount, String paymentId, String lastFourCardNumbers) {
+        super(amount, paymentId);
         this.lastFourCardNumbers = lastFourCardNumbers;
     }
 

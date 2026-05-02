@@ -2,6 +2,6 @@ package ffWork.payment;
 
 import ffWork.domain.booking.Booking;
 
-interface Billable {
+public interface Billable {
     Invoice toInvoice(Booking booking);
 }

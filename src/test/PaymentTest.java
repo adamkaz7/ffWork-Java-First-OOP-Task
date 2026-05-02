@@ -4,7 +4,6 @@ import ffWork.domain.user.IndividualUser;
 import ffWork.money.Money;
 import ffWork.payment.CardPayment;
 import ffWork.payment.Invoice;
-import ffWork.payment.PaymentStatus;
 import ffWork.time.FFDateTime;
 
 class PaymentTest {
@@ -12,7 +11,6 @@ class PaymentTest {
         CardPayment cardPayment = new CardPayment(
                 Money.of("160.00"),
                 "Pay1",
-                PaymentStatus.INITIATED,
                 "0040"
         );
 

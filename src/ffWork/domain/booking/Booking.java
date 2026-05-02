@@ -3,6 +3,7 @@ package ffWork.domain.booking;
 import ffWork.domain.resource.Resource;
 import ffWork.domain.user.User;
 import ffWork.money.Money;
+import ffWork.payment.Payment;
 import ffWork.time.FFDateTime;
 
 public class Booking {
@@ -12,8 +13,8 @@ public class Booking {
     private final FFDateTime start;
     private final FFDateTime end;
     private BookingStatus status;
-    private final Money calculatedPrice;
-//    private Payment payment;
+    private Money calculatedPrice;
+    private Payment payment;
 
 
     public Booking(String id, User user, Resource resource, FFDateTime start, FFDateTime end, BookingStatus status, Money calculatedPrice) {
@@ -40,7 +41,7 @@ public class Booking {
 
     public void cancel() {
         if (status == BookingStatus.PENDING || status == BookingStatus.CONFIRMED) {
-            this.status = BookingStatus.CANCELED;
+            this.status = BookingStatus.CANCELLED;
         } else {
             throw new IllegalArgumentException("Cannot cancel this booking");
         }
@@ -84,5 +85,31 @@ public class Booking {
 
     public Money getCalculatedPrice() {
         return calculatedPrice;
+    }
+
+    public Payment getPayment() {
+        return payment;
+    }
+
+    public void setPayment(Payment payment) {
+        this.payment = payment;
+    }
+
+    public void setCalculatedPrice(Money calculatedPrice) {
+        this.calculatedPrice = calculatedPrice;
+    }
+
+    @Override
+    public String toString() {
+        return "Booking{" +
+                "id='" + id + '\'' +
+                ", user=" + user +
+                ", resource=" + resource +
+                ", start=" + start +
+                ", end=" + end +
+                ", status=" + status +
+                ", calculatedPrice=" + calculatedPrice +
+                ", payment=" + payment +
+                '}';
     }
 }

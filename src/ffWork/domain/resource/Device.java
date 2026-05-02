@@ -26,4 +26,8 @@ public class Device extends Resource {
     public String describe() {
         return "Device: " + getName() + ", quantity, " + quantity;
     }
+
+    public int getQuantity() {
+        return quantity;
+    }
 }

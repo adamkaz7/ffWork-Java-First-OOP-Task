@@ -51,6 +51,22 @@ public class FFDateTime implements Comparable<FFDateTime>{
         return Integer.compare(this.toEpochMinutes(), other.toEpochMinutes());
     }
 
+    public static FFDateTime getCurrentDate() {
+        LocalDateTime currentDate = LocalDateTime.now();
+
+        return FFDateTime.of(
+                currentDate.getYear(),
+                currentDate.getMonthValue(),
+                currentDate.getDayOfMonth(),
+                currentDate.getHour(),
+                currentDate.getMinute()
+        );
+    }
+
+    public String getDate() {
+        return dateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd"));
+    }
+
     @Override
     public String toString() {
         return dateTime.format(FORMATTER);
