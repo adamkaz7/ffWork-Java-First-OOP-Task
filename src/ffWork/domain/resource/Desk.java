@@ -33,4 +33,9 @@ public class Desk extends Resource{
     }
 
     public enum DeskType {HOT, FIXED}
+
+    @Override
+    public String toString() {
+        return describe();
+    }
 }

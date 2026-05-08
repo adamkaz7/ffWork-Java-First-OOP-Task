@@ -7,19 +7,19 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 public class StandardPricing implements PricingPolicy{
-    public static final int HOURS_IN_MINUTES = 60;
+    public static final BigDecimal HOURS_IN_MINUTES = BigDecimal.valueOf(60);
 
 
     @Override
     public Money price(Booking booking) {
         int bookingDuration = booking.durationMinutes();
 
-        BigDecimal hourlyRate = booking.getResource().hourlyRate().getAmount();
+        BigDecimal totalAmount = booking.getResource()
+                .hourlyRate()
+                .getAmount()
+                .multiply(BigDecimal.valueOf(bookingDuration))
+                .divide(HOURS_IN_MINUTES, 2, RoundingMode.HALF_UP);
 
-        BigDecimal price = hourlyRate
-                .divide(BigDecimal.valueOf(HOURS_IN_MINUTES), 2, RoundingMode.HALF_UP)
-                .multiply(BigDecimal.valueOf(bookingDuration));
-
-        return new Money(price);
+        return new Money(totalAmount);
     }
 }

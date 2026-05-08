@@ -7,6 +7,7 @@ import ffWork.domain.resource.Resource;
 import ffWork.domain.user.User;
 import ffWork.money.Money;
 import ffWork.pricing.PricingPolicy;
+import ffWork.pricing.StandardPricing;
 import ffWork.repository.BookingRepository;
 import ffWork.repository.ResourceRepository;
 import ffWork.repository.UserRepository;
@@ -122,6 +123,14 @@ public class BookingService {
         }
 
         throw new IllegalArgumentException("Booking not found");
+    }
+
+    public PricingPolicy getPricingPolicy() {
+        return pricingPolicy;
+    }
+
+    public void setPricingPolicy(PricingPolicy pricingPolicy) {
+        this.pricingPolicy = pricingPolicy;
     }
 
     public List<Booking> list() {

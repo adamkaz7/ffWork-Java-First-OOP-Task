@@ -42,4 +42,9 @@ public class Room extends Resource {
     public Set<String> getEquipment() {
         return equipment;
     }
+
+    @Override
+    public String toString() {
+        return describe();
+    }
 }
