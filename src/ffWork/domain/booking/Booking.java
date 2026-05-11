@@ -9,7 +9,7 @@ import ffWork.time.FFDateTime;
 public class Booking {
     private final String id;
     private final User user;
-    public final Resource resource;
+    private final Resource resource;
     private final FFDateTime start;
     private final FFDateTime end;
     private BookingStatus status;
@@ -18,7 +18,7 @@ public class Booking {
 
 
     public Booking(String id, User user, Resource resource, FFDateTime start, FFDateTime end, BookingStatus status, Money calculatedPrice) {
-        if (end.compareTo(start) <=0) {
+        if (end.compareTo(start) <= 0) {
             throw new IllegalArgumentException("Invalid booking time range");
         }
 
@@ -32,8 +32,8 @@ public class Booking {
     }
 
     public void confirm() {
-        if (status != BookingStatus.PENDING){
-            throw new IllegalArgumentException("Only pending booking can be confirmed");
+        if (status != BookingStatus.PENDING) {
+            throw new IllegalStateException("Only pending booking can be confirmed");
         } else {
             this.status = BookingStatus.CONFIRMED;
         }

@@ -10,7 +10,7 @@ It handles validation and time calculations automatically
 Difference: uses real calendar instead of simplified 30-day months
  */
 
-public class FFDateTime implements Comparable<FFDateTime>{
+public final class FFDateTime implements Comparable<FFDateTime> {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
     private final LocalDateTime dateTime;
 

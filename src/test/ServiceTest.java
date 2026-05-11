@@ -25,7 +25,7 @@ public class ServiceTest {
         PricingPolicy pricingPolicy = new StandardPricing();
 
         BookingService bookingService = new BookingService(
-                userRepository, resourceRepository, bookingRepository, pricingPolicy
+                resourceRepository, bookingRepository, pricingPolicy
         );
 
         IndividualUser individualUser = new IndividualUser(
@@ -35,7 +35,7 @@ public class ServiceTest {
         userRepository.add(individualUser);
 
         Set<String> equipment = Set.of("Laptop", "Speakers", "Board");
-        Room room = new Room (
+        Room room = new Room(
                 "Room 1",
                 Money.of("100"),
                 10,

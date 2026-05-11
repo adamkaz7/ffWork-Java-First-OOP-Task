@@ -2,7 +2,7 @@ package ffWork.domain.resource;
 
 import ffWork.money.Money;
 
-public class Desk extends Resource{
+public class Desk extends Resource {
     private static final Money HOT_DESK_RATE = Money.of("50");
     private static final Money FIXED_DESK_RATE = Money.of("70");
 

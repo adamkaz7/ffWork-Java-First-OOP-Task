@@ -56,7 +56,6 @@ public class ReplCli {
                 continue;
             }
 
-
             String[] commandParts = parseInput(input);
             String command = commandParts[0].toUpperCase();
 
@@ -79,7 +78,8 @@ public class ReplCli {
         switch (command) {
             case "HELP" -> printHelp();
 
-            case "ADD_USER" -> handleAddUser(commandParts);
+            case "ADD_INDIVIDUAL_USER" -> handleAddIndividualUser(commandParts);
+            case "ADD_COMPANY_USER" -> handleAddCompanyUser(commandParts);
             case "LIST_USERS" -> handleListUsers();
 
             case "ADD_ROOM", "ADD_DESK", "ADD_DEVICE" -> handleAddResource(commandParts);
@@ -95,63 +95,56 @@ public class ReplCli {
             case "PAY" -> handlePay(commandParts);
             case "INVOICE" -> handleInvoice(commandParts);
 
-            default -> throw new  IllegalArgumentException("Unknown command: " + command);
+            default -> throw new IllegalArgumentException("Unknown command: " + command);
         }
     }
 
-    private void handleAddUser(String[] commandParts) {
-        if (commandParts.length < 4) {
+    private void handleAddIndividualUser(String[] commandParts) {
+        if (commandParts.length < 3) {
             throw new IllegalArgumentException(
-                    "Usage: ADD_USER INDIVIDUAL <email> <displayName> OR ADD_USER COMPANY <email> <companyName> <nip>"
+                    "Usage: ADD_INDIVIDUAL_USER <email> <displayName> optional: <studentId>"
             );
         }
 
-        String userType = commandParts[1].toUpperCase();
-        String email = commandParts[2];
-        String displayName = commandParts[3];
+        String email = commandParts[1];
+        String displayName = commandParts[2];
 
-        if (userType.equals("INDIVIDUAL")) {
-            IndividualUser user;
+        IndividualUser user;
 
-            if (commandParts.length >= 5) {
-                String studentId = commandParts[4];
-                user = new IndividualUser(email, displayName, studentId);
-            } else {
-                user = new IndividualUser(email, displayName);
-            }
-
-            userRepository.add(user);
-
-            System.out.println("OK: Added individual user " + displayName);
-
-            return;
+        if (commandParts.length >= 4) {
+            String studentId = commandParts[3];
+            user = new IndividualUser(email, displayName, studentId);
+        } else {
+            user = new IndividualUser(email, displayName);
         }
 
-        if (userType.equals("COMPANY")) {
+        userRepository.add(user);
 
-            if (commandParts.length < 5) {
-                throw new IllegalArgumentException(
-                        "Usage: ADD_USER COMPANY <email> <companyName> <nip>"
-                );
-            }
+        System.out.println("OK: Added individual user " + displayName);
 
-            String companyName = commandParts[3];
-            String taxId = commandParts[4];
+    }
 
-            CompanyUser user = new CompanyUser(email, displayName, companyName, taxId);
-            userRepository.add(user);
-
-            System.out.println("OK: Added company user " + displayName);
-            return;
+    private void handleAddCompanyUser(String[] commandParts) {
+        if (commandParts.length < 4) {
+            throw new IllegalArgumentException(
+                    "Usage: ADD_COMPANY_USER <email> <companyName> <nip>"
+            );
         }
-        throw new IllegalArgumentException("Unknown user type: " + userType);
+
+        String email = commandParts[1];
+        String companyName = commandParts[2];
+        String taxId = commandParts[3];
+
+        CompanyUser user = new CompanyUser(email, companyName, taxId);
+        userRepository.add(user);
+
+        System.out.println("OK: Added company user " + companyName);
     }
 
     private void handleListUsers() {
         System.out.println("OK: Listing users:");
         userRepository.findAll().forEach(System.out::println);
     }
-
 
     private void handleAddResource(String[] commandParts) {
         if (commandParts.length < 4) {
@@ -217,8 +210,6 @@ public class ReplCli {
         resourceRepository.findAll().forEach(System.out::println);
     }
 
-
-
     private void handleBook(String[] commandParts) {
         if (commandParts.length < 5) {
             throw new IllegalArgumentException(
@@ -277,7 +268,6 @@ public class ReplCli {
     }
 
 
-
     private void handleSetPricing(String[] commandParts) {
         if (commandParts.length < 2) {
             throw new IllegalArgumentException("Usage: SET_PRICING STANDARD|HAPPY_HOURS");
@@ -295,8 +285,6 @@ public class ReplCli {
             throw new IllegalArgumentException("Unknown pricing policy: " + policyName);
         }
     }
-
-
 
     private void handlePay(String[] commandParts) {
         if (commandParts.length < 4) {
@@ -328,24 +316,10 @@ public class ReplCli {
         }
 
         String bookingId = commandParts[1];
-        Booking booking = null;
-
-        for (Booking currentBooking : bookingService.list()) {
-            if (currentBooking.getId().equals(bookingId)) {
-                booking = currentBooking;
-                break;
-            }
-        }
-
-        if (booking == null) {
-            throw new IllegalArgumentException("Booking not found: " + bookingId);
-        }
-
+        Booking booking = bookingService.findBookingOrThrowException(bookingId);
         Invoice invoice = billingService.toInvoice(booking);
         System.out.println("OK: Invoice created " + invoice);
     }
-
-
 
     private String[] parseInput(String input) {
         List<String> parsedCommandParts = new ArrayList<>();

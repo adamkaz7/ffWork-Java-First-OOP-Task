@@ -16,7 +16,7 @@ public class CliTest {
         StandardPricing standardPricing = new StandardPricing();
 
         BookingService bookingService = new BookingService(
-                userRepository, resourceRepository, bookingRepository, standardPricing
+                resourceRepository, bookingRepository, standardPricing
         );
 
         PaymentService paymentService = new PaymentService(bookingRepository);

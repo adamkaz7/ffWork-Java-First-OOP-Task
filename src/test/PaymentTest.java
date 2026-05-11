@@ -29,7 +29,7 @@ class PaymentTest {
         );
 
         Invoice invoice = new Invoice(
-            "AAA-123456789-1",
+                "AAA-123456789-1",
                 FFDateTime.of(2025, 9, 21, 12, 0),
                 user,
                 Money.of("100"),

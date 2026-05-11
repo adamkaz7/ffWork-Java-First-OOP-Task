@@ -17,7 +17,6 @@ public class UserTest {
 
         CompanyUser companyUser = new CompanyUser(
                 "firma@firma.pl",
-                "display name",
                 "company name",
                 "1234567689"
         );

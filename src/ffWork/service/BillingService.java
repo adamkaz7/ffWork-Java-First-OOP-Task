@@ -9,7 +9,6 @@ import ffWork.time.FFDateTime;
 public class BillingService implements Billable {
     private int counter = 1;
 
-
     @Override
     public Invoice toInvoice(Booking booking) {
         if (booking == null) {
@@ -19,7 +18,6 @@ public class BillingService implements Billable {
         FFDateTime issueDate = FFDateTime.getCurrentDate();
         String invoiceNumber = "INV-" + issueDate.getDate() + "-" + counter;
         String itemDescription = getItemDescription(booking);
-
         counter++;
 
         return new Invoice(

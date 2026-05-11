@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class InMemoryUserRepository implements UserRepository{
+public class InMemoryUserRepository implements UserRepository {
     private final List<User> users = new ArrayList<>();
 
     @Override
@@ -21,8 +21,6 @@ public class InMemoryUserRepository implements UserRepository{
                 return Optional.of(user);
             }
         }
-
-
         return Optional.empty();
     }
 

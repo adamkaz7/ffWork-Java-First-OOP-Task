@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
-public class Money implements Comparable<Money>{
+public class Money implements Comparable<Money> {
     private final BigDecimal amount;
 
     public Money(BigDecimal amount) {
@@ -23,7 +23,7 @@ public class Money implements Comparable<Money>{
         return new Money(this.amount.add(other.amount));
     }
 
-    public Money subtrack(Money other) {
+    public Money subtract(Money other) {
         BigDecimal resultSubtrack = this.amount.subtract(other.amount);
         if (resultSubtrack.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("You need more money");

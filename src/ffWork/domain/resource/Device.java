@@ -24,7 +24,7 @@ public class Device extends Resource {
 
     @Override
     public String describe() {
-        return "Device: " + getName() + ", quantity, " + quantity;
+        return "Device: " + getName() + ", quantity: " + quantity;
     }
 
     public int getQuantity() {

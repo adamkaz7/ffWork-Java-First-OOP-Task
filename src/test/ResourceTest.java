@@ -13,7 +13,7 @@ class ResourceTest {
                 null,
                 10,
                 Set.of("TV", "Whiteboard")
-                );
+        );
 
 
         Desk desk1 = new Desk(

@@ -8,7 +8,7 @@ import ffWork.money.Money;
 import ffWork.repository.*;
 import ffWork.time.FFDateTime;
 
-class repoTest {
+class RepoTest {
     public static void main(String[] args) {
         BookingRepository bookingRepository = new InMemoryBookingRepository();
 

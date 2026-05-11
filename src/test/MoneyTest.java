@@ -13,7 +13,7 @@ public class MoneyTest {
         System.out.println("Second price: " + secondPrice);
 
         System.out.println("Add: " + price.add(secondPrice));
-        System.out.println("Subtract: " + price.subtrack(secondPrice));
+        System.out.println("Subtract: " + price.subtract(secondPrice));
         System.out.println("Multiply: " + price.multiply(new BigDecimal("2")));
 
         System.out.println("Compare price vs secondPrice: " + price.compareTo(secondPrice));
